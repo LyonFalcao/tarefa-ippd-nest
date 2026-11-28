@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gerenciador de tarefas e livros">
+    <title>Gerenciador | IPPD</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/api.js" defer></script>
+    <script src="js/tasks.js" defer></script>
+    <script src="js/books.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Gerenciador</h1>
+        <p>Gerenciamento de tarefas e livros</p>
+    </header>
+
+    <nav>
+        <button id="btn-tasks" class="nav-button active">
+            Tarefas
+        </button>
+
+        <button id="btn-books" class="nav-button">
+            Livros
+        </button>
+    </nav>
+
+    <main>
+
+        <section id="tasks-section">
+            <h2>Minhas tarefas</h2>
+
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+
+                <label for="task-title">Título</label>
+                <input
+                    type="text"
+                    id="task-title"
+                    maxlength="120"
+                    required
+                >
+
+                <label for="task-description">Descrição</label>
+                <textarea
+                    id="task-description"
+                    maxlength="500"
+                ></textarea>
+
+                <label>
+                    <input type="checkbox" id="task-completed">
+                    Tarefa concluída
+                </label>
+
+                <button type="submit" id="task-submit">
+                    Cadastrar tarefa
+                </button>
+            </form>
+
+            <div id="tasks-list"></div>
+        </section>
+
+        <section id="books-section" hidden>
+            <h2>Meus livros</h2>
+
+            <form id="book-form">
+                <input type="hidden" id="book-id">
+
+                <label for="book-title">Título</label>
+                <input
+                    type="text"
+                    id="book-title"
+                    maxlength="160"
+                    required
+                >
+
+                <label for="book-author">Autor</label>
+                <input
+                    type="text"
+                    id="book-author"
+                    maxlength="120"
+                    required
+                >
+
+                <label for="book-year">Ano de publicação</label>
+                <input
+                    type="number"
+                    id="book-year"
+                    min="1"
+                    max="3000"
+                >
+
+                <label>
+                    <input type="checkbox" id="book-read">
+                    Livro já lido
+                </label>
+
+                <button type="submit" id="book-submit">
+                    Cadastrar livro
+                </button>
+            </form>
+
+            <div id="books-list"></div>
+        </section>
+
+        <div id="feedback" role="status" aria-live="polite"></div>
+
+    </main>
+
+</body>
+</html>
